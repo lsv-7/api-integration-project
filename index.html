@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product API Integration</title>
+</head>
+<body>
+
+    <h1>Products List</h1>
+
+    <div id="products"></div>
+
+    <script>
+
+        // Promises are used to represent eventual completion
+        // or failure of an asynchronous operation.
+        // States:
+        // fulfilled
+        // rejected
+        // pending
+
+        let apilink = 'https://dummyjson.com/products';
+
+        fetch(apilink)
+        .then((val) => val.json())
+        .then((data) => console.log(data))
+        .catch((err) => console.log(err));
+
+        async function getapidata() {
+
+            try {
+
+                let val = await fetch(apilink);
+                let finalval = await val.json();
+
+                console.log(finalval);
+
+                let productdiv = document.getElementById("products");
+
+                finalval.products.forEach((product) => {
+
+                    productdiv.innerHTML += `
+                        <div style="
+                            border:1px solid black;
+                            margin:10px;
+                            padding:10px;
+                            width:250px;
+                            display:inline-block;
+                            text-align:center;
+                        ">
+                            <img src="${product.thumbnail}"
+                                 width="150"
+                                 height="150">
+
+                            <h3>${product.title}</h3>
+
+                            <h4>$${product.price}</h4>
+
+                            <p>${product.category}</p>
+
+                            <p>Rating: ${product.rating}</p>
+                        </div>
+                    `;
+
+                });
+
+            }
+
+            catch(err) {
+
+                console.log(err);
+
+                document.getElementById("products").innerHTML =
+                "<h2>Failed to Load Products</h2>";
+
+            }
+
+        }
+
+        getapidata();
+
+    </script>
+
+</body>
+</html>
